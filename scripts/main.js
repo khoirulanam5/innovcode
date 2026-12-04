@@ -503,6 +503,8 @@ if ('serviceWorker' in navigator) {
    - iOS (Safari)   : tampil petunjuk "Tambah ke Layar Utama"
    - "Nanti saja"   : modal ditutup, tidak muncul lagi 7 hari
    - Tidak tampil jika aplikasi sudah terpasang (standalone)
+   - Jika modal/menu lain sedang terbuka, dicoba lagi tiap 5 detik
+     (maksimal 6 kali) alih-alih langsung menyerah
    ========================================================= */
 (function () {
   const modal = document.getElementById('pwa-modal');
@@ -516,6 +518,8 @@ if ('serviceWorker' in navigator) {
 
   const KEY = 'pwaDismissedAt';
   const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari
+  const RETRY_MS = 5000;
+  const MAX_RETRY = 6;
   let deferredPrompt = null;
   let mode = null; // 'android' | 'ios'
 
@@ -534,9 +538,13 @@ if ('serviceWorker' in navigator) {
   };
   const snooze = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
 
-  function show() {
+  function show(retry = 0) {
     if (isStandalone() || isSnoozed()) return;
-    if (document.querySelector('.pf-modal.show, #lightbox.show')) return; // jangan menimpa modal lain
+    // modal portofolio, lightbox, atau menu samping sedang terbuka -> coba lagi nanti
+    if (document.querySelector('.pf-modal.show, #lightbox.show, body.nav-open')) {
+      if (retry < MAX_RETRY) setTimeout(() => show(retry + 1), RETRY_MS);
+      return;
+    }
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
   }
@@ -550,8 +558,10 @@ if ('serviceWorker' in navigator) {
     e.preventDefault();
     deferredPrompt = e;
     if (isIOS()) return;
+    // Hapus tanda komentar di bawah jika modal TIDAK ingin tampil di desktop:
+    // if (!/android/i.test(navigator.userAgent)) return;
     mode = 'android';
-    setTimeout(show, 5000);
+    setTimeout(() => show(), 5000);
   });
 
   /* ---- iOS ---- */
@@ -562,7 +572,7 @@ if ('serviceWorker' in navigator) {
     stepsEl.hidden = false;
     installLbl.textContent = 'Mengerti';
     installBtn.querySelector('i').className = 'fas fa-check';
-    setTimeout(show, 6000);
+    setTimeout(() => show(), 6000);
   }
 
   /* ---- Tombol utama ---- */
