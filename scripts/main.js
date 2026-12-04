@@ -5,6 +5,14 @@
    Blok ini hanya menangani klik tombol toggle dan menyimpan
    preferensi pengguna.)
    ========================================================= */
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+function syncThemeColor() {
+  if (!themeMeta) return;
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  themeMeta.setAttribute('content', dark ? '#071329' : '#006CFF');
+}
+syncThemeColor();
+
 const themeToggleBtn = document.getElementById('theme-toggle');
 if (themeToggleBtn) {
   themeToggleBtn.addEventListener('click', () => {
@@ -17,6 +25,7 @@ if (themeToggleBtn) {
       root.setAttribute('data-theme', 'dark');
       localStorage.setItem('theme', 'dark');
     }
+    syncThemeColor();
   });
 }
 
@@ -159,6 +168,7 @@ function openNav() {
   hamburger.classList.add('active');
   hamburger.setAttribute('aria-expanded', 'true');
   navOverlay.classList.add('show');
+  document.body.classList.add('nav-open');
   document.body.style.overflow = 'hidden';
 }
 function closeNav() {
@@ -166,6 +176,7 @@ function closeNav() {
   hamburger.classList.remove('active');
   hamburger.setAttribute('aria-expanded', 'false');
   navOverlay.classList.remove('show');
+  document.body.classList.remove('nav-open');
   document.body.style.overflow = '';
 }
 function toggleNav() {
@@ -302,16 +313,35 @@ if (pfModal) {
 }
 
 /* =========================================================
-   NAVBAR SCROLL, ACTIVE LINK, SCROLL-TOP BUTTON
+   NAVBAR SCROLL, ACTIVE LINK (top nav + bottom nav), SCROLL-TOP
    ========================================================= */
 const sections = document.querySelectorAll('section[id]');
 const links = document.querySelectorAll('.nav-links a[href^="#"]');
+const bottomLinks = document.querySelectorAll('.bottom-nav a[data-target]');
+
+/* Section tanpa menu sendiri dipetakan ke menu bottom nav terdekat */
+const BOTTOM_MAP = {
+  'home': 'home',
+  'about': 'home',
+  'services': 'services',
+  'pricing': 'pricing',
+  'process': 'pricing',
+  'portfolio': 'portfolio',
+  'testimonials': 'portfolio',
+  'faq': 'contact',
+  'cta-banner': 'contact',
+  'contact': 'contact'
+};
+
 function activeMenu() {
   let current = '';
   sections.forEach(section => {
     if (window.scrollY >= section.offsetTop - 140) current = section.getAttribute('id');
   });
   links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current));
+
+  const bottomCurrent = BOTTOM_MAP[current] || '';
+  bottomLinks.forEach(link => link.classList.toggle('active', link.dataset.target === bottomCurrent));
 }
 window.addEventListener('scroll', () => {
   activeMenu();
@@ -319,6 +349,11 @@ window.addEventListener('scroll', () => {
   scrollTopBtn.classList.toggle('show', window.scrollY > 400);
 }, { passive: true });
 activeMenu();
+
+/* Tap pada menu bawah: langsung tandai aktif tanpa menunggu scroll selesai */
+bottomLinks.forEach(link => link.addEventListener('click', () => {
+  bottomLinks.forEach(l => l.classList.toggle('active', l === link));
+}));
 
 /* =========================================================
    HERO STAT COUNTERS
@@ -449,3 +484,114 @@ if (waFloat && waBubble && waBubbleClose && waWidget) {
     if (!waWidget.contains(e.target)) hideWaBubble();
   });
 }
+
+/* =========================================================
+   PWA: REGISTRASI SERVICE WORKER
+   (butuh HTTPS atau localhost)
+   ========================================================= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => {
+      console.warn('Service worker gagal didaftarkan:', err);
+    });
+  });
+}
+
+/* =========================================================
+   PWA INSTALL MODAL
+   - Android/Chrome : memakai event beforeinstallprompt
+   - iOS (Safari)   : tampil petunjuk "Tambah ke Layar Utama"
+   - "Nanti saja"   : modal ditutup, tidak muncul lagi 7 hari
+   - Tidak tampil jika aplikasi sudah terpasang (standalone)
+   ========================================================= */
+(function () {
+  const modal = document.getElementById('pwa-modal');
+  if (!modal) return;
+
+  const titleEl    = document.getElementById('pwa-title');
+  const descEl     = document.getElementById('pwa-desc');
+  const stepsEl    = document.getElementById('pwa-steps');
+  const installBtn = document.getElementById('pwa-install-btn');
+  const installLbl = document.getElementById('pwa-install-label');
+
+  const KEY = 'pwaDismissedAt';
+  const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari
+  let deferredPrompt = null;
+  let mode = null; // 'android' | 'ios'
+
+  const isStandalone = () =>
+    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  const isIOS = () =>
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS
+
+  const isSnoozed = () => {
+    try {
+      const t = parseInt(localStorage.getItem(KEY), 10);
+      return t && Date.now() - t < SNOOZE_MS;
+    } catch (e) { return false; }
+  };
+  const snooze = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+
+  function show() {
+    if (isStandalone() || isSnoozed()) return;
+    if (document.querySelector('.pf-modal.show, #lightbox.show')) return; // jangan menimpa modal lain
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+  function hide() {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  /* ---- Android / Chrome ---- */
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (isIOS()) return;
+    mode = 'android';
+    setTimeout(show, 5000);
+  });
+
+  /* ---- iOS ---- */
+  if (isIOS() && !isStandalone()) {
+    mode = 'ios';
+    titleEl.textContent = 'Pasang di iPhone Anda';
+    descEl.textContent = 'Ikuti 3 langkah singkat berikut untuk menambahkan Innovcode ke layar utama.';
+    stepsEl.hidden = false;
+    installLbl.textContent = 'Mengerti';
+    installBtn.querySelector('i').className = 'fas fa-check';
+    setTimeout(show, 6000);
+  }
+
+  /* ---- Tombol utama ---- */
+  installBtn.addEventListener('click', async () => {
+    if (mode === 'android' && deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (choice.outcome !== 'accepted') snooze();
+      hide();
+    } else {
+      // iOS: pengguna sudah membaca petunjuk
+      snooze();
+      hide();
+    }
+  });
+
+  /* ---- "Nanti saja", klik latar, tombol Esc ---- */
+  modal.querySelectorAll('[data-pwa-close]').forEach(el =>
+    el.addEventListener('click', () => { snooze(); hide(); })
+  );
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('show')) { snooze(); hide(); }
+  });
+
+  /* ---- Sudah terpasang ---- */
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    snooze();
+    hide();
+  });
+})();
