@@ -42,10 +42,9 @@
     /* pricing (disamakan dengan teks di index.html) */
     ['Daftar Harga', 'Price List'], ['Paket harga transparan,', 'Transparent pricing,'], ['sesuai kebutuhan Anda.', 'tailored to your needs.'],
     ['Pilih paket yang sesuai skala bisnis Anda. Harga dapat disesuaikan lagi setelah sesi konsultasi.', 'Choose the plan that fits your business scale. Prices can be adjusted after the consultation.'],
-    ['Website Sederhana', 'Simple Website'], ['1 – 5 halaman', '1 – 5 pages'], ['Desain profesional', 'Professional design'], ['Google Maps', 'Google Maps'], ['Form kontak', 'Contact form'], ['Domain Free 1 Tahun', 'Free domain for 1 year'],,
-    ['Website Profil Usaha', 'Business Profile Website'], ['7 – 10 halaman', '7 – 10 pages'], ['Admin panel', 'Admin panel'], ['Dashboard Admin', 'Admin dashboard'], ['Domain Free 1 Tahun', 'Free domain for 1 year'],,
-    ['Paling Diminati', 'Most Popular'], ['Aplikasi internal', 'Internal applications'], ['Dashboard admin', 'Admin dashboard'], ['Data master', 'Master data'], ['Kustom web', 'Custom web'], ['Domain Free 1 Tahun', 'Free domain for 1 year'],,
-    ['Sistem ERP', 'ERP System'], ['Multi modul', 'Multi-module'], ['Manajemen role', 'Role management'], ['Integrasi API', 'API integration'], ['Arsitektur skalabel', 'Scalable architecture'], ['Domain Free 1 Tahun', 'Free domain for 1 year'],,
+    ['Landing Page', 'Landing Page'], ['1 halaman', '1 page'], ['Desain profesional', 'Professional design'], ['Google Maps', 'Google Maps'], ['Form kontak', 'Contact form'], ['Domain Free 1 Tahun', 'Free domain for 1 year'],
+    ['Company Profile', 'Company Profile'], ['7 – 10 halaman', '7 – 10 pages'], ['Admin panel', 'Admin panel'], ['Dashboard Admin', 'Admin dashboard'],
+    ['Paling Diminati', 'Most Popular'], ['Web App', 'Web App'], ['Web Apps', 'Web Apps'], ['Aplikasi internal', 'Internal applications'], ['Dashboard admin', 'Admin dashboard'], ['Data master', 'Master data'], ['Kustom web', 'Custom web'],
     ['Mulai Dari', 'Starting From'], ['Pilih Paket', 'Choose Plan'],
     ['Harga di atas adalah estimasi awal. Kebutuhan fitur tambahan atau kompleksitas khusus akan dibahas saat konsultasi.', 'Prices above are initial estimates. Additional features or special complexity will be discussed during the consultation.'],
     /* process */
@@ -92,8 +91,8 @@
     /* faq */
     ['Pertanyaan yang', 'Frequently'], ['sering diajukan.', 'asked questions.'],
     ['Berapa lama waktu pembuatan website?', 'How long does it take to build a website?'],
-    ['Tergantung jenis dan kompleksitasnya. Landing page atau company profile biasanya 2-3 hari, sistem atau web apps kompleks bisa 7-10 hari, Sistem ERP kustom bisa 20+ hari sesuai dengan kompleksitas. Estimasi pasti diberikan setelah konsultasi awal.',
-     'It depends on the type and complexity. A landing page or company profile usually takes 2-3 days, complex systems or web apps 7-10 days, and a custom ERP 20+ days depending on complexity. An exact estimate is given after the initial consultation.'],
+    ['Tergantung jenis dan kompleksitasnya. Landing page atau company profile biasanya 2-3 hari, sedangkan web apps bisa 7-10 hari atau lebih sesuai dengan kompleksitas. Estimasi pasti diberikan setelah konsultasi awal.',
+     'It depends on the type and complexity. A landing page or company profile usually takes 2-3 days, while web apps can take 7-10 days or more depending on complexity. An exact estimate is given after the initial consultation.'],
     ['Apakah kode sumber sepenuhnya milik klien?', 'Does the client fully own the source code?'],
     ['Ya. Setelah proyek selesai dan serah terima dilakukan, seluruh kode sumber dan hak penggunaan sepenuhnya menjadi milik klien.', 'Yes. Once the project is complete and handed over, all source code and usage rights belong entirely to the client.'],
     ['Apakah tersedia dukungan setelah website dirilis?', 'Is support available after the website is launched?'],
