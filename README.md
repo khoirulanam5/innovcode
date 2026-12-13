@@ -1,46 +1,84 @@
-# KA InnovCode — Company Profile
+# KA Inovasi Digital — Company Profile
 
-**KA InnovCode**, jasa pembuatan website & web app profesional yang berbasis di Jepara, Jawa Tengah.
+**KA Inovasi Digital** adalah software house di Jepara, Jawa Tengah, yang menyediakan jasa pembuatan website, web app, sistem informasi, dan software custom.
+*Innovcode* adalah nama website ini, sedangkan nama usahanya **KA Inovasi Digital**.
 
-Website ini dibangun murni dengan HTML, CSS, dan JavaScript (tanpa framework/build-tool), memakai Bootstrap 5 sebagai grid system dan Font Awesome untuk ikon.
+Website: https://innovcode-xi.vercel.app
+
+Dibangun murni dengan HTML, CSS, dan JavaScript (tanpa framework atau build tool), memakai Bootstrap 5 sebagai grid system dan Font Awesome untuk ikon.
 
 ## Struktur Proyek
 
 ```
 .
-├── index.html          # Struktur & konten seluruh halaman
+├── index.html               # Struktur & konten seluruh halaman
+├── manifest.webmanifest     # Konfigurasi PWA (nama, ikon, warna tema)
+├── sw.js                    # Service worker (cache & mode offline)
 ├── styles/
-│   └── main.css         # Semua styling kustom (di luar Bootstrap), termasuk dark mode
+│   └── main.css             # Semua styling kustom (di luar Bootstrap), termasuk dark mode
 ├── scripts/
-│   └── main.js          # Semua interaksi & data (portofolio, testimoni, dark mode, dll)
-└── images/               # (tidak disertakan) aset screenshot tiap proyek portofolio
+│   ├── main.js              # Interaksi & data (portofolio, testimoni, dark mode, PWA, dll)
+│   └── i18n.js              # Terjemahan Indonesia / English
+└── images/                  # (tidak disertakan) logo, foto hero, ikon PWA, screenshot portofolio
 ```
 
 ## Fitur Utama
 
-- **Hero section** dengan animasi mengetik (typing effect) dan counter statistik yang berjalan saat elemen masuk ke viewport.
-- **Navbar responsif** dengan menu mobile (hamburger + overlay).
-- **Dark mode** — tombol matahari/bulan di navbar untuk beralih antara tema terang dan gelap.
-- **Scroll reveal** — elemen muncul dengan animasi fade + slide saat discroll ke dalam viewport, menggunakan `IntersectionObserver`.
-- **Section Portofolio** — grid proyek yang di-render otomatis dari array `featuredProjects` di `main.js`, lengkap dengan modal detail proyek berisi judul, deskripsi, dan seluruh foto proyek.
-- **Lightbox foto** — klik salah satu foto di dalam modal detail proyek untuk melihatnya dalam mode full layar.
-- **Carousel testimoni otomatis** — auto-slide tiap 3.5 detik, bisa di-drag manual, dan berhenti sementara saat disentuh/di-hover.
+- **Hero section** dengan counter statistik yang berjalan saat elemen masuk ke viewport.
+- **Navbar responsif** dengan menu mobile (hamburger + overlay) dan **bottom navigation** khusus layar mobile.
+- **Dua bahasa (ID / EN)** lewat tombol di navbar. Pilihan bahasa disimpan di `localStorage`.
+- **Dark mode** dengan tombol matahari/bulan di navbar.
+- **Daftar harga** dengan tiga paket yang sama dengan proposal penawaran: Basic, Profesional, dan Custom.
+- **Scroll reveal** memakai `IntersectionObserver`.
+- **Section Portofolio** yang di-render otomatis dari array `rawProjects` di `main.js`, lengkap dengan modal detail proyek dan galeri foto.
+- **Lightbox foto**: klik foto di modal proyek untuk melihatnya full layar.
+- **Testimoni berjalan otomatis (marquee)**, berhenti sementara saat di-hover atau disentuh.
 - **FAQ accordion**.
-- **Widget WhatsApp mengambang** — bubble info hanya muncul saat ikon WhatsApp diklik (tidak auto-popup).
-- **Form kontak** terhubung ke Formspree.
+- **Form kontak** terhubung ke Formspree, ditambah **peta lokasi** (Google Maps embed).
+- **Widget WhatsApp mengambang**: bubble info hanya muncul saat ikon WhatsApp diklik.
+- **PWA**: bisa dipasang ke layar utama (Android/Chrome lewat modal install, iOS lewat petunjuk "Tambah ke Layar Utama") dan tetap bisa dibuka saat offline.
+
+## Paket Harga
+
+Bagian harga disamakan dengan proposal agar website, proposal, dan materi marketing konsisten. Data paket ada langsung di `index.html` (section `#pricing`), dengan gaya di bagian *PRICING* pada `styles/main.css`.
+
+| Paket | Untuk | Mulai dari |
+|---|---|---|
+| Paket Basic | Landing Page / Web Sederhana | Rp700.000 |
+| Paket Profesional | Company Profile + Admin Panel | Rp2.000.000 |
+| Paket Custom | Web App / Sistem Informasi | Rp5.000.000 |
+
+Mengubah harga atau fitur:
+1. Edit teks di `index.html` (`.price-val` untuk harga, `<li>` di `.price-list` untuk fitur).
+2. Jika teksnya berubah, perbarui pasangan terjemahannya di `scripts/i18n.js` (bagian `/* pricing */`) agar versi English ikut berubah.
+3. Warna kepala kartu diatur lewat variabel `--pc1` dan `--pc2` di `.pc-basic`, `.pc-pro`, dan `.pc-custom` pada `main.css`.
 
 ## Dark Mode
 
-Tombol toggle (ikon bulan/matahari) berada di navbar, di antara menu navigasi dan tombol hamburger.
+Tombol toggle berada di navbar, di antara menu navigasi dan tombol hamburger.
 
-- **Deteksi otomatis:** saat pertama kali dibuka, situs mengikuti preferensi sistem operasi/browser pengunjung (`prefers-color-scheme`).
-- **Diingat per-pengunjung:** begitu pengunjung menekan tombol toggle, pilihannya (terang/gelap) disimpan di `localStorage` browser mereka dan akan otomatis diterapkan lagi di kunjungan berikutnya.
-- **Tanpa "flash" putih:** tema diterapkan lewat inline script kecil di `<head>` `index.html`, sebelum CSS/JS lain dimuat, sehingga tidak ada kedipan warna terang sesaat sebelum berubah ke gelap saat halaman pertama kali dibuka dalam mode gelap.
-- **Implementasi teknis:** seluruh warna di `styles/main.css` memakai CSS variable (`--bg`, `--ink`, `--line`, dll di dalam `:root`). Saat mode gelap aktif, atribut `data-theme="dark"` ditambahkan ke elemen `<html>`, yang memicu selector `:root[data-theme="dark"]` untuk menimpa variable-variable tersebut dengan palet gelap — jadi seluruh section otomatis mengikuti tanpa perlu class terpisah di tiap elemen.
+- **Deteksi otomatis:** saat pertama kali dibuka, situs mengikuti preferensi sistem (`prefers-color-scheme`).
+- **Diingat per-pengunjung:** pilihan terang/gelap disimpan di `localStorage` dan dipakai lagi di kunjungan berikutnya.
+- **Tanpa "flash" putih:** tema diterapkan lewat inline script kecil di `<head>` `index.html`, sebelum CSS/JS lain dimuat.
+- **Implementasi:** seluruh warna di `main.css` memakai CSS variable (`--bg`, `--ink`, `--line`, dll). Saat mode gelap aktif, atribut `data-theme="dark"` ditambahkan ke `<html>` sehingga `:root[data-theme="dark"]` menimpa variable tersebut dengan palet gelap.
+
+## Dua Bahasa (i18n)
+
+Teks asli ditulis dalam bahasa Indonesia di `index.html`. File `scripts/i18n.js` menyimpan pasangan `[Indonesia, English]` dan menukar teks saat tombol ID/EN ditekan.
+
+- Teks baru di `index.html` perlu ditambahkan ke array `PAIRS` agar bisa diterjemahkan. Teksnya harus sama persis dengan yang ada di HTML.
+- Terjemahan portofolio ada di objek `P`, dicocokkan lewat `id` proyek. Nama aplikasi tidak diterjemahkan.
+
+## PWA & Cache
+
+- `manifest.webmanifest` mengatur nama, ikon, dan warna tema aplikasi.
+- `sw.js` menyimpan app shell saat install. Halaman memakai strategi *network-first*, sedangkan CSS, JS, gambar, dan aset CDN memakai *stale-while-revalidate*. Request Formspree dan Google Maps tidak disentuh.
+- **Setelah mengubah file CSS/JS/HTML, naikkan `VERSION` di `sw.js`** (misalnya `v2` menjadi `v3`) supaya pengunjung lama langsung mendapat versi terbaru.
+- Service worker hanya berjalan di HTTPS atau `localhost`.
 
 ## Cara Menjalankan
 
-Karena tidak ada proses build, cukup buka `index.html` langsung di browser, atau jalankan local server sederhana agar path relatif (gambar, script) termuat dengan benar, misalnya:
+Karena tidak ada proses build, buka `index.html` langsung di browser. Untuk menguji PWA dan service worker, jalankan local server:
 
 ```bash
 # Python
@@ -52,57 +90,49 @@ npx serve .
 
 Lalu akses `http://localhost:8000`.
 
-## Riwayat Perbaikan (Bugfix Log)
+## Riwayat Perbaikan (Changelog)
 
-### 1. Testimoni auto-slide menarik scroll halaman
-**Gejala:** saat carousel testimoni auto-geser setiap ~3.5 detik, halaman ikut ter-scroll paksa ke section Testimoni meskipun pengguna sedang membaca section lain.
+### 1. Testimoni menarik scroll halaman *(kini digantikan, lihat nomor 9)*
+**Gejala:** saat carousel testimoni auto-geser, halaman ikut ter-scroll paksa ke section Testimoni.
+**Penyebab:** `scrollIntoView({ block: 'nearest' })` ikut menggeser scroll vertikal halaman.
+**Perbaikan:** carousel digeser dengan `scrollTo({ left })` pada track testimoni saja.
 
-**Penyebab:** fungsi `goToTesti()` memakai `element.scrollIntoView({ block: 'nearest' })`. Opsi `block: 'nearest'` tetap bisa menggeser scroll **vertikal halaman**, bukan cuma scroll horizontal di dalam track, jika elemen target sedang berada di luar viewport.
+### 2. Card proyek terlalu mepet ke kiri di mobile
+**Penyebab:** wrapper card hanya memakai `col-md-6 col-lg-4` tanpa breakpoint dasar.
+**Perbaikan:** wrapper diberi `col-12 col-md-6 col-lg-4`, ditambah media query pengaman `@media (max-width: 767.98px)` di `main.css`.
 
-**Perbaikan:** carousel sekarang digeser dengan menghitung offset horizontal card target lalu memanggil `testiTrack.scrollTo({ left, behavior: 'smooth' })` — hanya menggeser track testimoni itu sendiri, tidak pernah menyentuh scroll posisi halaman. Lihat `scripts/main.js` pada fungsi `goToTesti()`.
+### 3. Modal detail proyek gagal terbuka
+**Penyebab:** `openPfModal()` mereferensikan elemen `#pf-modal-github` yang sudah tidak ada, sehingga fungsi berhenti sebelum galeri dirender. Foto galeri juga belum punya listener lightbox.
+**Perbaikan:** referensi `#pf-modal-github` dihapus dan setiap foto galeri kini membuka `#lightbox` saat diklik.
 
-### 2. Card proyek terlalu mepet ke kiri di mode mobile
-**Gejala:** di layar mobile, card di section Portofolio tampak menempel ke sisi kiri, bukan penuh/center seperti seharusnya.
-
-**Penyebab:** wrapper tiap card hanya diberi class `col-md-6 col-lg-4` tanpa breakpoint dasar, sehingga lebar penuh di mobile bergantung sepenuhnya pada perilaku default Bootstrap yang bisa tidak konsisten jika CSS Bootstrap termuat belakangan/terhalang.
-
-**Perbaikan:**
-- `scripts/main.js`: wrapper card kini eksplisit diberi `col-12 col-md-6 col-lg-4` sehingga dijamin 100% lebar di layar kecil.
-- `styles/main.css`: ditambahkan safety-net media query (`@media (max-width: 767.98px)`) yang memaksa `#portfolio-grid > div` selalu `width: 100%` dan gutter simetris, sebagai lapisan pengaman tambahan.
-
-### 3. Modal detail proyek gagal terbuka dengan benar
-**Gejala:** saat card portofolio diklik untuk "Lihat Detail", modal tidak menampilkan galeri foto sebagaimana mestinya, dan klik foto tidak bisa dilihat dalam mode full layar.
-
-**Penyebab:** fungsi `openPfModal()` mereferensikan elemen `#pf-modal-github` (tombol GitHub) yang sudah tidak ada di markup `index.html`, sehingga `pfGithub.href = ...` melempar error dan menghentikan eksekusi fungsi sebelum galeri foto sempat dirender. Selain itu, foto-foto di galeri modal belum punya event listener untuk membuka lightbox.
-
-**Perbaikan:**
-- Referensi ke `#pf-modal-github` dihapus dari `openPfModal()`.
-- Setiap `<img>` di galeri modal kini diberi `addEventListener('click', ...)` yang memanggil `openLightbox()`, sehingga foto bisa dibuka full layar melalui elemen `#lightbox` yang sudah tersedia di `index.html`.
-
-### 4. Bubble WhatsApp otomatis muncul saat halaman dibuka
-**Gejala:** popup info WhatsApp ("Online Sekarang / Ada yang bisa kami bantu?") langsung muncul sendiri ~3 detik setelah halaman dimuat, padahal seharusnya hanya muncul saat ikon WhatsApp diklik oleh pengguna.
-
-**Penyebab:** ada `setTimeout(() => { waBubble.classList.add('show'); ... }, 3000)` di bagian WHATSAPP FLOATING WIDGET pada `main.js` yang memaksa bubble tampil otomatis.
-
-**Perbaikan:** `setTimeout` auto-show tersebut dihapus. Bubble sekarang murni dikontrol lewat `toggleWaBubble()`, yang hanya terpanggil saat tombol `#wa-float` diklik.
+### 4. Bubble WhatsApp muncul otomatis
+**Penyebab:** `setTimeout` yang memaksa bubble tampil setelah 3 detik.
+**Perbaikan:** `setTimeout` dihapus. Bubble hanya muncul saat ikon WhatsApp diklik.
 
 ### 5. Pembaruan teks testimoni
-**Perubahan:** kalimat testimoni dan nama pengirim pada array `testimonials` (`main.js`) diperbarui agar terdengar lebih natural dan tidak terkesan digenerate AI — bahasa dibuat lebih santai/sehari-hari, dan nama pengirim diganti dari sekadar jabatan generik (mis. "Kepala Bagian Umum") menjadi nama orang yang lebih manusiawi lengkap dengan peran singkatnya.
+Kalimat dan nama pengirim pada array `testimonials` dibuat lebih natural dan sehari-hari.
 
 ### 6. Penambahan dark mode
-**Perubahan:** ditambahkan tombol toggle tema terang/gelap di navbar. Seluruh warna situs kini memakai CSS variable di `:root`, dan palet gelap didefinisikan lewat selector `:root[data-theme="dark"]` di `styles/main.css`. Pilihan tema pengunjung disimpan di `localStorage` dan diterapkan otomatis di kunjungan berikutnya; jika belum pernah memilih, situs mengikuti preferensi sistem (`prefers-color-scheme`).
+Tombol toggle tema di navbar, palet gelap lewat `:root[data-theme="dark"]`, dan preferensi tersimpan di `localStorage`.
 
-### 7. Perbaikan jarak tombol dark mode di navbar
-**Gejala:** setelah tombol toggle dark mode ditambahkan, jaraknya terhadap menu navigasi (Home, Layanan, dst.) terlalu jauh — terdorong ke ujung kanan navbar oleh `justify-content: space-between`.
+### 7. Jarak tombol dark mode di navbar
+**Perbaikan:** `.nav-inner` memakai `justify-content: flex-start`, menu didorong ke kanan dengan `margin-left: auto`, dan tombol toggle diberi jarak kecil. Di mobile (hamburger) layout tetap `space-between`.
 
-**Penyebab:** `.nav-inner` memakai `justify-content: space-between` dengan tiga elemen (logo, menu, toggle), sehingga toggle selalu didorong ke ujung, bukan menempel ke menu.
+### 8. Perubahan nama dan penambahan PWA, bilingual, dan bottom nav
+Penulisan nama di seluruh konten disamakan menjadi **KA Inovasi Digital**. Ditambahkan PWA (`manifest.webmanifest`, `sw.js`, modal install), dua bahasa (`scripts/i18n.js`), bottom navigation untuk mobile, dan peta lokasi.
 
-**Perbaikan:** `.nav-inner` diubah menjadi `justify-content: flex-start`, menu (`.nav-links`) didorong ke kanan lewat `margin-left: auto`, dan tombol toggle diberi jarak kecil (`margin-left: .5rem`) agar menempel rapi setelah menu. Untuk tampilan mobile (hamburger), layout dikembalikan ke `space-between` seperti semula.
+### 9. Testimoni menjadi marquee
+Carousel testimoni diganti marquee yang berjalan terus lewat `requestAnimationFrame`, sehingga tetap bergerak walau pengguna mengaktifkan "kurangi animasi" di sistemnya. Gerakan berhenti saat di-hover atau disentuh.
 
-> Catatan: perbaikan pada nomor 1–4 murni pada logika JavaScript (dan sebagian CSS untuk nomor 2) — tidak mengubah copy/konten yang sudah final. Perbaikan nomor 5 murni perubahan teks pada section Testimoni saja. Nomor 6 adalah fitur baru (dark mode), dan nomor 7 adalah perbaikan tata letak navbar setelahnya.
+### 10. Paket harga disamakan dengan proposal
+Tiga paket (Basic, Profesional, Custom), daftar fitur, dan nama paket kini sama dengan proposal penawaran. Kartu memakai kepala gradien biru bersudut diagonal dengan pola kotak, penanda fitur belah ketupat, tombol "Konsultasi Sekarang" yang membuka WhatsApp, dan banner "Butuh solusi khusus?". Pilihan "Jenis Website" di formulir dan tautan layanan di footer ikut diperbarui, dan `VERSION` di `sw.js` dinaikkan ke `v2`.
+
+> Catatan: nomor 1–4 adalah perbaikan logika JavaScript (nomor 2 juga menyentuh CSS), nomor 5 hanya perubahan teks testimoni, nomor 6 dan 8–10 adalah fitur atau pembaruan, dan nomor 7 adalah perbaikan tata letak navbar.
 
 ## Kontak
 
 - WhatsApp: +62 823-2364-7641
-- Email: khoirulanam592000@gmail.com
+- Email: kainovasidigital@gmail.com
+- Alamat: Karangnongko, Nalumsari, Jepara, Jawa Tengah
+- TikTok: [@innovcode](https://www.tiktok.com/@innovcode)
 - GitHub: [github.com/khoirulanam5](https://github.com/khoirulanam5)
