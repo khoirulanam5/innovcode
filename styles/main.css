@@ -1,6 +1,8 @@
 /* =========================================================
    Tema: biru & putih, mengikuti logo (biru #006CFF)
    Prinsip: datar, tanpa gradien, tanpa bayangan berlebihan
+   Pengecualian: kartu paket harga dibuat sama dengan proposal
+   (kepala gradien biru bersudut diagonal + pola kotak)
    ========================================================= */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
@@ -138,25 +140,49 @@ section{padding:5.5rem 0;}
 .svc-card h3{font-family:var(--f-disp);font-size:1.05rem;font-weight:600;margin-bottom:.5rem;}
 .svc-card p{color:var(--ink-soft);font-size:.9rem;line-height:1.7;}
 
-/* ===== PRICING ===== */
-.price-card{position:relative;height:100%;display:flex;flex-direction:column;padding:2rem 1.7rem 1.7rem;transition:border-color .15s;}
-.price-ico{width:44px;height:44px;border-radius:var(--radius);background:var(--tint);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1.1rem;}
-:root[data-theme="dark"] .price-ico{color:var(--link);}
-.price-card h3{font-family:var(--f-disp);font-size:1.1rem;font-weight:700;margin-bottom:1.1rem;}
-.price-list{list-style:none;display:flex;flex-direction:column;gap:.65rem;padding:0;margin:0 0 1.6rem;flex:1;}
-.price-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.9rem;color:var(--ink-soft);}
-.price-list li i{color:var(--blue);margin-top:.28rem;font-size:.85rem;flex-shrink:0;}
-:root[data-theme="dark"] .price-list li i{color:var(--link);}
-.price-foot{border-top:1px solid var(--line);padding-top:1.1rem;display:flex;flex-direction:column;gap:.15rem;}
-.price-label{font-size:.8rem;color:var(--slate);}
-.price-val{font-family:var(--f-disp);font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:.9rem;}
-.price-btn{width:100%;justify-content:center;}
-.price-note{text-align:center;color:var(--slate);font-size:.88rem;margin-top:2.2rem;}
-.price-badge{position:absolute;top:-12px;left:1.7rem;background:var(--surface);color:var(--blue);border:1px solid var(--blue);font-size:.76rem;font-weight:700;padding:.25rem .8rem;border-radius:999px;white-space:nowrap;}
-:root[data-theme="dark"] .price-badge{color:var(--link);border-color:var(--link);}
+/* ===== PRICING (disamakan dengan proposal) =====
+   Kepala kartu: gradien biru, tepi bawah diagonal, pola kotak di kanan atas.
+   Daftar fitur: penanda belah ketupat biru + garis pemisah tipis.
+   Warna kepala tiap paket diatur lewat --pc1 / --pc2 */
+.price-card{position:relative;height:100%;display:flex;flex-direction:column;padding:0;overflow:hidden;transition:border-color .15s;}
+.pc-basic {--pc1:#3D8BFF;--pc2:#0054DC;}
+.pc-pro   {--pc1:#006CFF;--pc2:#082C78;}
+.pc-custom{--pc1:#0E3A8C;--pc2:#031642;}
 
-/* paket unggulan: garis tepi biru seperti card aktif */
-.price-card.featured{border-color:var(--blue);}
+.pc-head{position:relative;text-align:center;color:#fff;padding:1.8rem 1.4rem 3.6rem;
+  background:linear-gradient(135deg,var(--pc1),var(--pc2));
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%);}
+/* pola kotak 3x3 */
+.pc-head::after{content:'';position:absolute;top:14px;right:14px;width:122px;height:122px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 34px,transparent 34px 44px);
+  -webkit-mask:repeating-linear-gradient(0deg,#000 0 34px,transparent 34px 44px);
+          mask:repeating-linear-gradient(0deg,#000 0 34px,transparent 34px 44px);}
+.pc-ico{position:relative;z-index:1;font-size:1.9rem;line-height:1;margin-bottom:.7rem;}
+.pc-head h3{position:relative;z-index:1;font-family:var(--f-disp);font-size:1.05rem;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:#fff;margin-bottom:.15rem;}
+.pc-tag{position:relative;z-index:1;display:block;font-size:.82rem;color:rgba(255,255,255,.85);margin-bottom:1.1rem;}
+.price-label{position:relative;z-index:1;display:block;font-size:.8rem;color:rgba(255,255,255,.8);}
+.price-val{position:relative;z-index:1;display:block;font-family:var(--f-disp);font-size:1.9rem;font-weight:700;color:#fff;line-height:1.25;}
+
+.price-list{list-style:none;display:flex;flex-direction:column;padding:.9rem 1.5rem 0;margin:0;flex:1;}
+.price-list li{display:flex;align-items:flex-start;gap:.75rem;font-size:.9rem;color:var(--ink-soft);padding:.6rem 0;border-bottom:1px solid var(--line);}
+.price-list li:last-child{border-bottom:none;}
+.price-list li::before{content:'';width:8px;height:8px;background:var(--blue);transform:rotate(45deg);flex-shrink:0;margin-top:.5rem;}
+:root[data-theme="dark"] .price-list li::before{background:var(--link);}
+.price-btn{width:calc(100% - 3rem);margin:1.3rem 1.5rem 1.5rem;justify-content:center;}
+
+/* banner "Butuh solusi khusus?" */
+.price-banner{position:relative;overflow:hidden;margin-top:2rem;border-radius:var(--radius);
+  background:linear-gradient(90deg,var(--blue-dd),#031642);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.3rem 1.5rem 1.3rem 11rem;min-height:92px;}
+.price-banner::before{content:'';position:absolute;left:0;top:0;bottom:0;width:9.5rem;background:var(--blue);clip-path:polygon(0 0,100% 0,72% 100%,0 100%);}
+.pb-lead{position:absolute;left:1.4rem;top:50%;transform:translateY(-50%);width:6rem;font-family:var(--f-disp);font-weight:700;font-size:.95rem;line-height:1.3;z-index:1;}
+.price-banner p{position:relative;z-index:1;margin:0;font-size:.95rem;font-weight:500;color:rgba(255,255,255,.92);max-width:420px;}
+.pb-wa{position:relative;z-index:1;display:flex;flex-direction:column;background:#fff;color:var(--blue);border-radius:var(--radius);padding:.55rem 1.2rem;flex-shrink:0;}
+.pb-wa small{font-size:.72rem;color:var(--slate);line-height:1.2;}
+.pb-wa strong{font-family:var(--f-disp);font-size:1.05rem;font-weight:700;line-height:1.3;}
+.pb-wa:hover{background:var(--tint);}
+
+.price-note{text-align:center;color:var(--slate);font-size:.88rem;margin-top:1.6rem;}
 
 /* ===== PROCESS (urutan langkah, jadi penomoran dipertahankan) ===== */
 .process-line{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
@@ -325,6 +351,12 @@ footer{background:var(--blue-dd);padding:3.5rem 0 1.5rem;}
   .process-line{grid-template-columns:1fr;}
   #wa-float{width:46px;height:46px;}
   .hero-visual{max-width:380px;margin-top:2rem;}
+
+  /* banner harga: tumpuk vertikal di layar kecil */
+  .price-banner{flex-direction:column;align-items:flex-start;padding:4.6rem 1.3rem 1.3rem;}
+  .price-banner::before{width:100%;height:3.4rem;bottom:auto;clip-path:polygon(0 0,100% 0,100% 55%,0 100%);}
+  .pb-lead{top:.9rem;left:1.3rem;transform:none;width:auto;}
+  .pb-wa{width:100%;}
 
   /* --- Bottom nav aktif di mobile --- */
   /* (ruang untuk bottom nav sekarang disediakan oleh padding footer) */

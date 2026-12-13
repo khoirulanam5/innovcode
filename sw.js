@@ -4,7 +4,7 @@
    - Aset lain (css/js/gambar/font/CDN): stale-while-revalidate
    - Form (Formspree) & request non-GET tidak disentuh
    Naikkan VERSION setiap kali Anda ingin memaksa semua pengguna memperbarui cache. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = 'kid-shell-' + VERSION;
 const RUNTIME_CACHE = 'kid-runtime-' + VERSION;
 const IMG_CACHE = 'kid-img-' + VERSION;
